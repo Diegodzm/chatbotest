@@ -77,7 +77,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const contents = messages.map((msg) => ({
+    const contents: Array<{
+      role: "user" | "model";
+      parts: Array<{ text: string }>;
+    }> = messages.map((msg) => ({
       role: msg.role === "assistant" ? "model" : "user",
       parts: [{ text: msg.content }],
     }));
